@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Eternal Horizon | Love Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: #0a0f1a;
+}
+
+/* Background layer with stunning landscapes - crystal clear, no filters */
+#bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    transition: background-image 1.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: -2;
+}
+
+/* Soft gradient overlay for text readability while preserving image beauty */
+#bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+}
+
+/* Window containers */
+.window {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+    backdrop-filter: blur(0px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.window.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.7s ease, visibility 0s linear 0s;
+    animation: gentleRise 0.8s ease-out;
+}
+
+@keyframes gentleRise {
+    from {
+        transform: translateY(25px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Typography with deep shadows for readability */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    font-style: italic;
+    background: linear-gradient(135deg, #fff8e7, #ffd6b0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.romantic-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #ffb7c5;
+    margin-bottom: 0.75rem;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+    font-weight: 700;
+}
+
+p {
+    color: rgba(255,255,245,0.95);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 1rem auto;
+    line-height: 1.7;
+    font-weight: 500;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.7);
+    backdrop-filter: blur(2px);
+    padding: 0 1rem;
+}
+
+/* Form elements with romantic flair */
+input, textarea {
+    background: rgba(20, 15, 30, 0.75);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 200, 180, 0.7);
+    padding: 14px 22px;
+    color: #fff5ea;
+    border-radius: 60px;
+    width: 100%;
+    max-width: 380px;
+    outline: none;
+    margin: 12px auto;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+textarea {
+    border-radius: 28px;
+    resize: vertical;
+    min-height: 90px;
+    text-align: left;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff6b8b;
+    box-shadow: 0 0 18px rgba(255, 107, 139, 0.4);
+    background: rgba(30, 20, 40, 0.85);
+    transform: scale(1.01);
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+button {
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    border: 2px solid #ffccdd;
+    padding: 12px 32px;
+    color: #fff0e6;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button:hover {
+    background: #ff6b8b;
+    border-color: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    color: white;
+}
+
+button.special {
+    background: #ff3366;
+    border-color: #ffaa99;
+    animation: softPulse 2.2s infinite;
+    box-shadow: 0 0 12px rgba(255, 51, 102, 0.5);
+}
+
+@keyframes softPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 51, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+}
+
+/* Gift Treasury Grid */
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.gift-item {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, rgba(255,70,100,0.7), rgba(200,40,70,0.8));
+    border: 2px solid #ffd5b5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    cursor: pointer;
+    border-radius: 28px;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gift-item:hover {
+    transform: scale(1.08) rotate(2deg);
+    background: #ff4d6d;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    border-color: gold;
+}
+
+#result-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ffb27a;
+    margin: 20px auto;
+    display: none;
+    animation: popIn 0.55s cubic-bezier(0.34, 1.3, 0.55, 1);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    80% { transform: scale(1.05); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Floating hearts & ambiance */
+.floating-heart {
+    position: absolute;
+    color: #ff5e7e;
+    filter: drop-shadow(0 0 4px #ff3366);
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.3);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.9;
+    }
+    80% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Copyright */
+.copyright {
+    position: absolute;
+    bottom: 18px;
+    font-size: 0.7rem;
+    color: #ffe2d4;
+    text-shadow: 1px 1px 6px black;
+    letter-spacing: 1px;
+    background: rgba(0,0,0,0.3);
+    padding: 5px 14px;
+    border-radius: 40px;
+    backdrop-filter: blur(3px);
+}
+
+/* scroll inside windows if needed */
+.window::-webkit-scrollbar {
+    width: 4px;
+}
+
+.window::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+}
+
+.window::-webkit-scrollbar-thumb {
+    background: #ff6b8b;
+    border-radius: 10px;
+}
+
+/* responsive */
+@media (max-width: 650px) {
+    h1 { font-size: 2rem; }
+    .romantic-text { font-size: 1.8rem; }
+    .gift-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    button { padding: 10px 20px; font-size: 0.8rem; }
+    p { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ambient Love Music (Romantic instrumental with nature hints) -->
+<audio id="bg-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_dc0621c6f3.mp3?filename=romantic-piano-131037.mp3" type="audio/mpeg">
+    <!-- Fallback track: romantic strings -->
+</audio>
+
+<div id="bg-layer"></div>
+
+<!-- JOURNEY WINDOWS -->
+<div id="w1" class="window active" data-bg="https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">My Dearest Soul</div>
+    <h1>The Infinite Love Journey</h1>
+    <p>Every sunset, every ocean wave whispers your name. Close your eyes, breathe, and let's wander into a story written for your heart.</p>
+    <button onclick="startJourney()">Begin Our Odyssey ❤️</button>
+    <div class="copyright">✨ Timeless devotion ✨</div>
+</div>
+
+<div id="w2" class="window" data-bg="https://images.pexels.com/photos/1430675/pexels-photo-1430675.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Whisper your name</h1>
+    <p>Before the stars witness our tale, let me hear the name that makes the universe brighter.</p>
+    <input type="text" id="v_name" placeholder="Your beautiful name...">
+    <button onclick="validateNext('v_name', 'w3')">Carry Your Name Forever</button>
+</div>
+
+<div id="w3" class="window" data-bg="https://images.pexels.com/photos/975033/pexels-photo-975033.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">Our First Memory</div>
+    <h1>That First Glance</h1>
+    <p>When our eyes first met, what did your heart secretly say to mine?</p>
+    <textarea id="v_spark" placeholder="Tell me the moment that changed everything..."></textarea>
+    <button onclick="validateNext('v_spark', 'w4')">Cherish That Spark</button>
+</div>
+
+<div id="w4" class="window" data-bg="https://images.pexels.com/photos/2101864/pexels-photo-2101864.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>The Eternal Question</h1>
+    <p>Among seven billion souls, my heart chose you as its home. Will you walk this infinite path with me as my Valentine, my forever?</p>
+    <div class="btn-group">
+        <button class="special" onclick="next('w5')">Yes — My Heart Says Yes ❤️</button>
+        <button onclick="next('n1')">Let's Begin as Friends</button>
+    </div>
+</div>
+
+<div id="w5" class="window" data-bg="https://images.pexels.com/photos/2403205/pexels-photo-2403205.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Dreamscape</h1>
+    <p>If love had a destination tonight — a hidden beach, a misty mountain, a city of lights — where shall we wake up together?</p>
+    <input type="text" id="v_dest" placeholder="Santorini, Kyoto, Maldives...">
+    <button onclick="validateNext('v_dest', 'w6')">Set Sail There</button>
+</div>
+
+<div id="w6" class="window" data-bg="https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">Soul Whispers</div>
+    <h1>What draws you to me?</h1>
+    <p>My laughter, my flaws, my silence? Write the magic you see in my soul.</p>
+    <textarea id="v_like" placeholder="What makes your heart lean closer to me?"></textarea>
+    <button onclick="validateNext('v_like', 'w7')">Enchant Me</button>
+</div>
+
+<div id="w7" class="window" data-bg="https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>The Unspoken Secret</h1>
+    <p>Between heartbeats, there is a secret you've never told anyone. What do you feel when we're close?</p>
+    <textarea id="v_secret" placeholder="Your hidden emotion..."></textarea>
+    <button onclick="validateNext('v_secret', 'w8')">Seal It With Love</button>
+</div>
+
+<div id="w8" class="window" data-bg="https://images.pexels.com/photos/1231265/pexels-photo-1231265.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>The Key to Infinity</h1>
+    <p>To unlock a treasury of surprises, whisper the words that bind two souls. Type: "I love you rajola"</p>
+    <input type="text" id="v_pass" placeholder="✧ type the sacred words ✧">
+    <button onclick="checkPass()">Unlock The Treasury</button>
+</div>
+
+<div id="w10" class="window" data-bg="https://images.pexels.com/photos/2962825/pexels-photo-2962825.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1 id="gift-h">✦ Mystic Gift Treasury ✦</h1>
+    <p>Choose a gift box — destiny hides a precious surprise meant just for you.</p>
+    <img id="result-img" src="" alt="Your gift reveals">
+    <div class="gift-grid" id="grid"></div>
+    <button id="claim" style="display:none" class="special" onclick="sendWA()">💌 Send My Gift via WhatsApp 💌</button>
+</div>
+
+<div id="n1" class="window" data-bg="https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Friendship's Light</h1>
+    <p>The deepest loves often bloom from beautiful friendships. Let's nurture this bond.</p>
+    <button onclick="next('n2')">Embrace the Journey</button>
+</div>
+
+<div id="n2" class="window" data-bg="https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>A Wish From Your Heart</h1>
+    <p>Even if our paths are different, leave me a wish that will echo through time.</p>
+    <textarea id="v_wish" placeholder="I wish you everlasting joy, love, and starlight..."></textarea>
+    <button onclick="sendNoWA()">Send This Gentle Wish</button>
+</div>
+
+<script>
+    // ========= CONFIGURATION ==========
+    const phoneNumber = "255676195192";
+    let selectedGift = "";
+    
+    // Stunning Landscape backgrounds array for diversity (each window already has own bg, but we add fallback richness)
+    const bgMap = {
+        w1: "https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w2: "https://images.pexels.com/photos/1430675/pexels-photo-1430675.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w3: "https://images.pexels.com/photos/975033/pexels-photo-975033.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w4: "https://images.pexels.com/photos/2101864/pexels-photo-2101864.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w5: "https://images.pexels.com/photos/2403205/pexels-photo-2403205.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w6: "https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w7: "https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w8: "https://images.pexels.com/photos/1231265/pexels-photo-1231265.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w10: "https://images.pexels.com/photos/2962825/pexels-photo-2962825.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n1: "https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n2: "https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    };
+    
+    function setBackground(imageUrl) {
+        document.getElementById('bg-layer').style.backgroundImage = `url('${imageUrl}')`;
+    }
+    
+    // Set initial bg
+    const initBg = document.querySelector('.window.active').dataset.bg || bgMap.w1;
+    setBackground(initBg);
+    
+    // Music handler with user interaction
+    let musicStarted = false;
+    function playMusic() {
+        const music = document.getElementById('bg-music');
+        if (music && !musicStarted) {
+            music.volume = 0.55;
+            music.play().catch(e => console.log("autoplay deferred"));
+            musicStarted = true;
+        }
+    }
+    
+    function startJourney() {
+        playMusic();
+        next('w2');
+        spawnHeartsBurst();
+    }
+    
+    function next(windowId) {
+        document.querySelectorAll('.window').forEach(win => win.classList.remove('active'));
+        const target = document.getElementById(windowId);
+        target.classList.add('active');
+        const bgUrl = target.dataset.bg || bgMap[windowId] || "https://images.pexels.com/photos/1587927/pexels-photo-1587927.jpeg?auto=compress&cs=tinysrgb&w=1600";
+        setBackground(bgUrl);
+        for(let i = 0; i < 6; i++) setTimeout(() => spawnHeart(), i * 150);
+    }
+    
+    function validateNext(inputId, nextId) {
+        const value = document.getElementById(inputId).value.trim();
+        if(value === "") {
+            alert("💖 Please share a little something... even a whisper matters.");
+        } else if(value.length < 2) {
+            alert("🌸 A bit more magic? Write something lovely.");
+        } else {
+            next(nextId);
+        }
+    }
+    
+    function checkPass() {
+        const passInput = document.getElementById('v_pass').value.toLowerCase();
+        // updated secret key condition: "i love you rajola"
+        if(passInput.includes("i love you rajola")) {
+            next('w10');
+            renderGiftGrid();
+        } else {
+            alert("💫 The sacred phrase is needed to reveal the treasury. Type exactly: I love you rajola 💫");
+        }
+    }
+    
+    // Enchanted gifts array with romantic surprises
+    const giftsCollection = [
+        { name: "✨ Celestial Ring ✨", img: "https://images.pexels.com/photos/1127759/pexels-photo-1127759.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "📱 iPhone 16 Pro (Midnight)", img: "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🍷 Romantic Dinner Cruise", img: "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "💋 Infinite Kiss Under Stars", img: "https://images.pexels.com/photos/1024989/pexels-photo-1024989.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🤗 Warmest Embrace Voucher", img: "https://images.pexels.com/photos/6646860/pexels-photo-6646860.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🌹 Eternal Red Roses (100 stems)", img: "https://images.pexels.com/photos/568021/pexels-photo-568021.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "💎 Tanzanite Pendant", img: "https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "✈️ Zanzibar Private Escape", img: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "♾️ Promise of Forever", img: "https://images.pexels.com/photos/2916827/pexels-photo-2916827.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🌸 Parisian Perfume", img: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🍫 Decadent Chocolate Symphony", img: "https://images.pexels.com/photos/2917713/pexels-photo-2917713.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🎁 Mystery Love Letter Box", img: "https://images.pexels.com/photos/6823088/pexels-photo-6823088.jpeg?auto=compress&cs=tinysrgb&w=400" }
+    ];
+    
+    function renderGiftGrid() {
+        const gridContainer = document.getElementById('grid');
+        if(!gridContainer) return;
+        gridContainer.innerHTML = "";
+        giftsCollection.forEach((gift, idx) => {
+            const card = document.createElement('div');
+            card.className = "gift-item";
+            card.innerHTML = "🎁";
+            card.onclick = () => {
+                selectedGift = gift.name;
+                gridContainer.style.display = "none";
+                document.getElementById('gift-h').innerHTML = `🎀 You Received: <span style="color:#ffd966">${gift.name}</span> 🎀`;
+                const imgElement = document.getElementById('result-img');
+                imgElement.src = gift.img;
+                imgElement.style.display = "block";
+                const claimBtn = document.getElementById('claim');
+                if(claimBtn) claimBtn.style.display = "inline-block";
+                // Fire confetti-like heart explosion
+                for(let i=0;i<12;i++) setTimeout(()=>spawnHeart(), i*70);
+            };
+            gridContainer.appendChild(card);
+        });
+    }
+    
+    function sendWA() {
+        const name = document.getElementById('v_name')?.value || "Beloved";
+        const spark = document.getElementById('v_spark')?.value || "A moment written in destiny";
+        const destination = document.getElementById('v_dest')?.value || "Our secret paradise";
+        const like = document.getElementById('v_like')?.value || "Your soul's warmth";
+        const secret = document.getElementById('v_secret')?.value || "My heart beats your name";
+        const giftWon = selectedGift || "Mystery Love Surprise";
+        
+        const loveMessage = `💖 *INFINITE LOVE JOURNEY* 💖\n\n` +
+            `✨ *From:* ${name}\n` +
+            `🌙 *First Spark:* ${spark}\n` +
+            `💍 *Vow:* Said YES to forever\n` +
+            `✈️ *Dream Destination:* ${destination}\n` +
+            `💗 *What She Loves About Me:* ${like}\n` +
+            `🤫 *Secret Heartbeat:* ${secret}\n` +
+            `🎁 *Chosen Gift:* ${giftWon}\n\n` +
+            `“Across lifetimes, my soul finds yours.” 🌹\n` +
+            `— Your Valentine, forever.`;
+        
+        window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(loveMessage)}`, '_blank');
+    }
+    
+    function sendNoWA() {
+        const name = document.getElementById('v_name')?.value.trim() || "A gentle soul";
+        const wish = document.getElementById('v_wish')?.value.trim() || "May love find you in every sunrise.";
+        const msg = `🍃 *Friendship Blossom* 🍃\n\nFrom: ${name}\nPath: Cherished friendship\nWish for you: ${wish}\n\n"Maybe not lovers, but my heart will always root for you." ✨`;
+        window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    
+    // Floating heart animations - increased romantic ambiance
+    function spawnHeart() {
+        const heartDiv = document.createElement('div');
+        heartDiv.className = 'floating-heart';
+        heartDiv.innerHTML = ['❤️','💖','💗','💓','🌸','✨','💕'][Math.floor(Math.random()*7)];
+        heartDiv.style.left = Math.random() * 100 + '%';
+        heartDiv.style.fontSize = (Math.random() * 28 + 20) + 'px';
+        heartDiv.style.animationDuration = (Math.random() * 3 + 2.8) + 's';
+        heartDiv.style.opacity = Math.random() * 0.7 + 0.4;
+        document.body.appendChild(heartDiv);
+        setTimeout(() => heartDiv.remove(), 4300);
+    }
+    
+    function spawnHeartsBurst() {
+        for(let i=0;i<18;i++) {
+            setTimeout(() => spawnHeart(), i * 100);
+        }
+    }
+    
+    // Additional ambiance: trigger hearts at intervals
+    setInterval(() => {
+        if(document.querySelector('.window.active')) spawnHeart();
+    }, 1800);
+    
+    // Allow user interaction to ensure music after any click (just in case)
+    document.body.addEventListener('click', () => {
+        if(!musicStarted) {
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5;
+            music.play().catch(e=>{});
+            musicStarted = true;
+        }
+    }, { once: true });
+    
+    // Preload some additional romantic background changes (ensure visibility of landscape)
+    console.log("Romantic journey ready — backgrounds are vivid landscapes");
+</script>
+</body>
+</html>
